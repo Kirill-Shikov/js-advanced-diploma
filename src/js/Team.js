@@ -12,5 +12,26 @@
  * ```
  * */
 export default class Team {
-  // TODO: write your logic here
+  constructor(characters = []) {
+    this.characters = characters;
+  }
+
+  addCharacter(character) {
+    this.characters.push(character);
+  }
+
+  removeCharacter(character) {
+    const index = this.characters.indexOf(character);
+    if (index !== -1) {
+      this.characters.splice(index, 1);
+    }
+  }
+
+  getCharacters() {
+    return this.characters;
+  }
+
+  isEmpty() {
+    return this.characters.length === 0;
+  }
 }

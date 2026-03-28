@@ -21,11 +21,6 @@ export default class GamePlay {
     this.container = container;
   }
 
-  /**
-   * Draws boardEl with specific theme
-   *
-   * @param theme
-   */
   drawUi(theme) {
     this.checkBinding();
 
@@ -49,8 +44,8 @@ export default class GamePlay {
     this.loadGameEl.addEventListener('click', event => this.onLoadGameClick(event));
 
     this.boardEl = this.container.querySelector('[data-id=board]');
-
     this.boardEl.classList.add(theme);
+    
     for (let i = 0; i < this.boardSize ** 2; i += 1) {
       const cellEl = document.createElement('div');
       cellEl.classList.add('cell', 'map-tile', `map-tile-${calcTileType(i, this.boardSize)}`);
@@ -63,11 +58,6 @@ export default class GamePlay {
     this.cells = Array.from(this.boardEl.children);
   }
 
-  /**
-   * Draws positions (with chars) on boardEl
-   *
-   * @param positions array of PositionedCharacter objects
-   */
   redrawPositions(positions) {
     for (const cell of this.cells) {
       cell.innerHTML = '';
@@ -91,56 +81,26 @@ export default class GamePlay {
     }
   }
 
-  /**
-   * Add listener to mouse enter for cell
-   *
-   * @param callback
-   */
   addCellEnterListener(callback) {
     this.cellEnterListeners.push(callback);
   }
 
-  /**
-   * Add listener to mouse leave for cell
-   *
-   * @param callback
-   */
   addCellLeaveListener(callback) {
     this.cellLeaveListeners.push(callback);
   }
 
-  /**
-   * Add listener to mouse click for cell
-   *
-   * @param callback
-   */
   addCellClickListener(callback) {
     this.cellClickListeners.push(callback);
   }
 
-  /**
-   * Add listener to "New Game" button click
-   *
-   * @param callback
-   */
   addNewGameListener(callback) {
     this.newGameListeners.push(callback);
   }
 
-  /**
-   * Add listener to "Save Game" button click
-   *
-   * @param callback
-   */
   addSaveGameListener(callback) {
     this.saveGameListeners.push(callback);
   }
 
-  /**
-   * Add listener to "Load Game" button click
-   *
-   * @param callback
-   */
   addLoadGameListener(callback) {
     this.loadGameListeners.push(callback);
   }
@@ -181,10 +141,6 @@ export default class GamePlay {
     alert(message);
   }
 
-  static showMessage(message) {
-    alert(message);
-  }
-
   selectCell(index, color = 'yellow') {
     this.deselectCell(index);
     this.cells[index].classList.add('selected', `selected-${color}`);
@@ -192,8 +148,7 @@ export default class GamePlay {
 
   deselectCell(index) {
     const cell = this.cells[index];
-    cell.classList.remove(...Array.from(cell.classList)
-      .filter(o => o.startsWith('selected')));
+    cell.classList.remove(...Array.from(cell.classList).filter(o => o.startsWith('selected')));
   }
 
   showCellTooltip(message, index) {
